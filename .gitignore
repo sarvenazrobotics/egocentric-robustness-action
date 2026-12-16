@@ -1,17 +1,22 @@
-# Python
+
+*$py.class
+build/
+cached_features/*.csv
+cached_features/*.npy
+data/videos/*.MP4
+dist/
+*.egg-info/
+env/
+ENV/
+epic-kitchens-download-scripts/
+.ipynb_checkpoints/
+outputs/
+# Project specific
+*.pt
+*.pth
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
+# Python
 .Python
-env/
+*.so
 venv/
-ENV/
-*.egg-info/
-dist/
-build/
-
-# Project specific
-data/videos/*.MP4
-cached_features/*.npy
-cached_features/*.csv
