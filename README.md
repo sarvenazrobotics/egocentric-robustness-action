@@ -42,3 +42,24 @@ Activate and verify:
 conda activate ego-pilot
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 yolo checks
+
+
+EPIC-KITCHENS-100 videos (P01_01 … P01_05)
+        │
+        ▼
+src/probe_videos.py        # decode check + fps / duration metadata
+        │
+        ▼
+src/sample_frames.py       # time-based sampling (default 1 frame / 2 s)
+        │
+        ▼
+src/extract_features.py    # R3D-18, 512-d, pooled over clip window
+        │                  # conditions: clean | temporal | spatial
+        ▼
+cached_features/dryrun/
+    X_{cond}_sev{s}.npy    # features, shape (N, 512)
+    y_{cond}_sev{s}.npy    # labels,  shape (N,)
+    label_map.json         # raw verb id → contiguous 0..K-1
+        │
+        ▼
+src/train_head.py          # linear probe, reports Top-1 / BalAcc / MacroF1
