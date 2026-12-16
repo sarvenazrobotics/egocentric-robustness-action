@@ -1,8 +1,10 @@
 
 *$py.class
 build/
+cached_features/
 cached_features/*.csv
 cached_features/*.npy
+data/videos/
 data/videos/*.MP4
 dist/
 *.egg-info/
@@ -20,3 +22,4 @@ __pycache__/
 .Python
 *.so
 venv/
+visual_checks/
