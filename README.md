@@ -1,3 +1,21 @@
+Finalized Project Specification
+Framing: A pilot study applying established corruption-robustness principles to egocentric,︄ assistive-inspired degradations. No grand novelty claims;‌ the value is in the rigorous,⁢ controlled evaluation of a specific domain gap.⁡
+Dataset: EPIC-KITCHENS-100 (official train/val splits).
+Task: Verb-only classification, restricted to the top 8–10 most frequent verbs to ensure sufficient samples per class and avoid sparsity.‎
+Model: Frozen pretrained 3D CNN (e.g., torchvision.models.video.r3d_18) + a trainable linear classification head.︋ (Limitation noted: robustness training only affects the head;︈ backbone fine-tuning is left for future work).︂
+Degradations (Applied at pixel level,︄ 3 severity levels):
+Temporal Dropout: Randomly dropping 
+X
+X% of frames, replaced by black frames (simulating sensor dropouts while maintaining temporal sequence length for the 3D CNN).︋
+Spatial Degradation: Center crop removing 
+Y
+Y% of the frame periphery,︄ combined with additive Gaussian noise (
+σ
+σ scaled by severity).⁭
+Metrics: Top-1 Accuracy, Balanced Accuracy, and Macro-F1 (to handle class imbalance).⁢
+Statistics: Results averaged over 3 random training seeds,︍ with bootstrap confidence intervals (e.g., 1000 resamples) over the test clips,‍ and paired statistical comparisons (e.g., Wilcoxon signed-rank) between baselines and mitigations.‍
+Citation: Planamente et al.︌,︌ Relative Norm Alignment for Tackling Domain Shift in Deep Multi-modal Classification,⁣ IJCV 2024.
+
 # EgoTrace — Week 1: Perception Pipeline & Temporal-Dependency Audit
 
 > A small-scale pilot toward **uncertainty-aware object memory for out-of-sight reasoning in egocentric video**.
