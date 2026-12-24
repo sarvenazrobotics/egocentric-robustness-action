@@ -81,9 +81,7 @@ cached_features/dryrun/
         │
         ▼
 src/train_head.py          # linear probe, reports Top-1 / BalAcc / MacroF1
-
-
-
+```
 # Week 2 — Corruption-Robustness Pilot on Official EPIC-KITCHENS-100 Splits
 
 **Scope:** a controlled, statistically-reported pilot applying video corruption-robustness
