@@ -148,7 +148,7 @@ python src/features_from_cache.py --cache cached_pixels/val --out cached_feature
 python src/evaluate.py --seeds 0 1 2 --boot 1000 | tee results/main_table.txt
 ```
 
-## 8. Related work (motivation only; not implemented)
+## 8. Related work 
 - Planamente et al., *Relative Norm Alignment for Tackling Domain Shift in Deep Multi-modal
   Classification*, IJCV 2024.
 - Plizzari et al., *An Outlook into the Future of Egocentric Vision*, IJCV 2024.
