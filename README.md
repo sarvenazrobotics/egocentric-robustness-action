@@ -5,8 +5,6 @@
 > Week 1 establishes a reproducible perception pipeline and a first diagnostic probe on EPIC-KITCHENS-100.
 
 **Status:** environment verified, data downloaded, features cached, first probe run.
-**Author:** Sashoori
-**Date:** December 2026
 
 ---
 
