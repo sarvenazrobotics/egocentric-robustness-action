@@ -1,33 +1,16 @@
-Finalized Project Specification
-Framing: A pilot study applying established corruption-robustness principles to egocentric,︄ assistive-inspired degradations. No grand novelty claims;‌ the value is in the rigorous,⁢ controlled evaluation of a specific domain gap.⁡
-Dataset: EPIC-KITCHENS-100 (official train/val splits).
-Task: Verb-only classification, restricted to the top 8–10 most frequent verbs to ensure sufficient samples per class and avoid sparsity.‎
-Model: Frozen pretrained 3D CNN (e.g., torchvision.models.video.r3d_18) + a trainable linear classification head.︋ (Limitation noted: robustness training only affects the head;︈ backbone fine-tuning is left for future work).︂
-Degradations (Applied at pixel level,︄ 3 severity levels):
-Temporal Dropout: Randomly dropping 
-X
-X% of frames, replaced by black frames (simulating sensor dropouts while maintaining temporal sequence length for the 3D CNN).︋
-Spatial Degradation: Center crop removing 
-Y
-Y% of the frame periphery,︄ combined with additive Gaussian noise (
-σ
-σ scaled by severity).⁭
-Metrics: Top-1 Accuracy, Balanced Accuracy, and Macro-F1 (to handle class imbalance).⁢
-Statistics: Results averaged over 3 random training seeds,︍ with bootstrap confidence intervals (e.g., 1000 resamples) over the test clips,‍ and paired statistical comparisons (e.g., Wilcoxon signed-rank) between baselines and mitigations.‍
-Citation: Planamente et al.︌,︌ Relative Norm Alignment for Tackling Domain Shift in Deep Multi-modal Classification,⁣ IJCV 2024.
 
-# EgoTrace — Week 1: Perception Pipeline & Temporal-Dependency Audit
+# EgoTrace : Perception Pipeline & Temporal-Dependency Audit
 
 > A small-scale pilot toward **uncertainty-aware object memory for out-of-sight reasoning in egocentric video**.
 > Week 1 establishes a reproducible perception pipeline and a first diagnostic probe on EPIC-KITCHENS-100.
 
-**Status:** Week 1 complete — environment verified, data downloaded, features cached, first probe run.
+**Status:** environment verified, data downloaded, features cached, first probe run.
 **Author:** Sashoori
 **Date:** December 2026
 
 ---
 
-## 1. Goal of Week 1
+## 1. Goals
 
 Stand up a **reproducible** pipeline that can:
 
@@ -82,7 +65,7 @@ cached_features/dryrun/
         ▼
 src/train_head.py          # linear probe, reports Top-1 / BalAcc / MacroF1
 ```
-# Week 2 — Corruption-Robustness Pilot on Official EPIC-KITCHENS-100 Splits
+# Corruption-Robustness Pilot on Official EPIC-KITCHENS-100 Splits
 
 **Scope:** a controlled, statistically-reported pilot applying video corruption-robustness
 evaluation to egocentric action recognition under synthetic, wearable/assistive-inspired
@@ -139,7 +122,7 @@ degradation verification) is a prerequisite and is not repeated here.
 - Because clean val already contains the P01/P02 participant mix, the *relative* drop isolates
   the corruption effect from the constant participant shift.
 
-## 7. Reproduce (Week 2)
+## 7. Reproduce 
 ```bash
 python src/cache_pixels.py --csv data/dryrun_train.csv --video-dir data/videos/EPIC-KITCHENS --out cached_pixels/train
 python src/features_from_cache.py --cache cached_pixels/train --out cached_features/train
